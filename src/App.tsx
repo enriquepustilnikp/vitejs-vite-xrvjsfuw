@@ -171,8 +171,9 @@ const PROJECTS = [
     id:"airfoil-cfd", category:"Simulation & FEA", tag:"Python",
     title:"Airfoil CFD Automation", subtitle:"PyFluent pipeline · Angle-of-attack sweep",
     images:() => [], pages:() => [], code:null,
+    repo:"https://github.com/enriquepustilnikp/airfoil-cfd-automation",
     overview:"A Python/PyFluent pipeline that automates ANSYS Fluent post-processing across a parametric angle-of-attack sweep on a NACA 0012 airfoil. The pipeline drives a Fluent session programmatically, extracts aerodynamic forces from solved cases, and produces the dataset and figures with zero GUI interaction.",
-    process:"Built with PyFluent to loop over five solved design points, creating lift and drag report definitions through the settings API. Force data is extracted, assembled into a Pandas DataFrame, exported to CSV, and plotted with Matplotlib. Simulation ran a k-ω SST turbulence model at Re ≈ 2.1×10⁵ (chord 1.0 m, freestream 3 m/s). Full workflow, methodology, and provenance are documented in a public GitHub repo.",
+    process:"Built with PyFluent to loop over five solved design points, creating lift and drag report definitions through the settings API. Force data is extracted, assembled into a Pandas DataFrame, exported to CSV, and plotted with Matplotlib. Simulation ran a k-ω SST turbulence model at Re ≈ 2.1×10⁵ (chord 1.0 m, freestream 3 m/s). Full workflow, methodology, and provenance are documented in the linked GitHub repo.",
     results:[{value:"5 design points",label:"AoA sweep, scripted"},{value:"L/D ≈ 12.6",label:"Peak lift-to-drag ratio"},{value:"Zero GUI",label:"Fully automated extraction"}],
     reflection:"The pipeline doesn't solve the flow — it reads converged cases and automates the extraction. Building it showed me how much post-processing time disappears when the settings API replaces manual GUI work, and it forced me to be precise about the force-vector convention, since the geometry (not the flow) is rotated for each angle of attack.",
     tools:["Python","PyFluent","ANSYS Fluent","Pandas","Matplotlib","Git"],
@@ -648,6 +649,12 @@ export default function App() {
               </div>
               <div className="dl"><div className="dl-lbl">Tools used</div><div className="detail-pills">{proj.tools.map(t=><span key={t} className="pill">{t}</span>)}</div></div>
               <div className="dl"><div className="dl-lbl">Reflection</div><div className="reflection">{proj.reflection}</div></div>
+              {proj.repo && (
+                <div className="dl">
+                  <div className="dl-lbl">Repository</div>
+                  <a href={proj.repo} className="btn btn-primary" target="_blank" rel="noreferrer">↗ View on GitHub</a>
+                </div>
+              )}
             </div>
           </div>
         </div>
